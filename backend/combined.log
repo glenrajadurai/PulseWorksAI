@@ -1,0 +1,222 @@
+{
+  message: 'MongoDB connected',
+  level: 'info',
+  timestamp: '2026-12-08T04:35:29.352Z'
+}
+{
+  url: 'http://localhost:3000',
+  level: 'info',
+  message: 'API listening',
+  timestamp: '2026-12-08T04:35:29.362Z'
+}
+{
+  message: 'MongoDB connected',
+  level: 'info',
+  timestamp: '2026-12-08T04:37:07.666Z'
+}
+{
+  url: 'http://localhost:3000',
+  level: 'info',
+  message: 'API listening',
+  timestamp: '2026-12-08T04:37:07.672Z'
+}
+{
+  message: 'MongoDB connected',
+  level: 'info',
+  timestamp: '2026-12-08T04:51:53.992Z'
+}
+{
+  url: 'http://localhost:3000',
+  level: 'info',
+  message: 'API listening',
+  timestamp: '2026-12-08T04:51:54.000Z'
+}
+{
+  message: 'MongoDB connected',
+  level: 'info',
+  timestamp: '2026-12-08T09:49:18.927Z'
+}
+{
+  url: 'http://localhost:3000',
+  level: 'info',
+  message: 'API listening',
+  timestamp: '2026-12-08T09:49:18.935Z'
+}
+{
+  message: 'MongoDB connected',
+  level: 'info',
+  timestamp: '2026-12-08T09:49:20.854Z'
+}
+{
+  url: 'http://localhost:3000',
+  level: 'info',
+  message: 'API listening',
+  timestamp: '2026-12-08T09:49:20.860Z'
+}
+{
+  method: 'POST',
+  path: '/api/auth/login',
+  level: 'info',
+  message: 'HTTP request received',
+  timestamp: '2026-12-08T09:49:57.004Z'
+}
+{
+  message: 'MongoDB connected',
+  level: 'info',
+  timestamp: '2026-12-08T09:49:59.927Z'
+}
+{
+  url: 'http://localhost:3000',
+  level: 'info',
+  message: 'API listening',
+  timestamp: '2026-12-08T09:49:59.952Z'
+}
+{
+  method: 'GET',
+  path: '/api/tasks',
+  level: 'info',
+  message: 'HTTP request received',
+  timestamp: '2026-12-08T09:50:49.701Z'
+}
+{
+  message: 'MongoDB connected',
+  level: 'info',
+  timestamp: '2026-12-09T03:20:26.483Z'
+}
+{
+  url: 'http://localhost:3000',
+  level: 'info',
+  message: 'API listening',
+  timestamp: '2026-12-09T03:20:26.492Z'
+}
+{
+  message: 'MongoDB connected',
+  level: 'info',
+  timestamp: '2026-12-09T03:20:28.844Z'
+}
+{
+  url: 'http://localhost:3000',
+  level: 'info',
+  message: 'API listening',
+  timestamp: '2026-12-09T03:20:28.852Z'
+}
+{
+  method: 'GET',
+  path: '/api/tasks',
+  level: 'info',
+  message: 'HTTP request received',
+  timestamp: '2026-12-09T03:20:45.295Z'
+}
+{
+  method: 'GET',
+  path: '/api/workspace/workspace1/messages',
+  level: 'info',
+  message: 'HTTP request received',
+  timestamp: '2026-12-09T03:26:07.891Z'
+}
+{
+  method: 'GET',
+  path: '/api/workspace',
+  level: 'info',
+  message: 'HTTP request received',
+  timestamp: '2026-12-09T03:26:13.877Z'
+}
+{
+  method: 'GET',
+  path: '/api/workspace/6b159e95af562fc91e62c8cd/messages',
+  level: 'info',
+  message: 'HTTP request received',
+  timestamp: '2026-12-09T03:26:20.193Z'
+}
+{
+  method: 'GET',
+  path: '/api/workspace',
+  level: 'info',
+  message: 'HTTP request received',
+  timestamp: '2026-12-09T03:27:48.228Z'
+}
+{
+  method: 'GET',
+  path: '/api/workspace/6b1643cf2220e505827d73ed/messages',
+  level: 'info',
+  message: 'HTTP request received',
+  timestamp: '2026-12-09T03:27:51.905Z'
+}
+{
+  method: 'GET',
+  path: '/api/workspace',
+  level: 'info',
+  message: 'HTTP request received',
+  timestamp: '2026-12-09T03:28:03.273Z'
+}
+{
+  method: 'POST',
+  path: '/api/auth/login',
+  level: 'info',
+  message: 'HTTP request received',
+  timestamp: '2026-12-09T03:28:44.258Z'
+}
+{
+  message: 'MongoDB connected',
+  level: 'info',
+  timestamp: '2026-12-09T03:28:49.084Z'
+}
+{
+  url: 'http://localhost:3000',
+  level: 'info',
+  message: 'API listening',
+  timestamp: '2026-12-09T03:28:49.115Z'
+}
+{
+  method: 'POST',
+  path: '/api/auth/login',
+  level: 'info',
+  message: 'HTTP request received',
+  timestamp: '2026-12-09T03:28:50.936Z'
+}
+{
+  method: 'POST',
+  path: '/api/auth/login',
+  level: 'info',
+  message: 'HTTP request received',
+  timestamp: '2026-12-09T03:28:51.045Z'
+}
+{
+  method: 'GET',
+  path: '/api/tasks',
+  level: 'info',
+  message: 'HTTP request received',
+  timestamp: '2026-12-09T03:28:51.164Z'
+}
+{
+  method: 'POST',
+  path: '/api/ai/analyse',
+  level: 'info',
+  message: 'HTTP request received',
+  timestamp: '2026-12-09T03:29:56.549Z'
+}
+{
+  method: 'POST',
+  path: '/api/ai/analyse',
+  level: 'info',
+  message: 'HTTP request received',
+  timestamp: '2026-12-09T03:30:18.499Z'
+}
+{
+  method: 'GET',
+  path: '/api/tasks',
+  level: 'info',
+  message: 'HTTP request received',
+  timestamp: '2026-12-09T03:41:08.071Z'
+}
+{
+  message: 'MongoDB connected',
+  level: 'info',
+  timestamp: '2026-12-09T04:00:55.861Z'
+}
+{
+  url: 'http://localhost:3000',
+  level: 'info',
+  message: 'API listening',
+  timestamp: '2026-12-09T04:00:55.868Z'
+}

@@ -1,0 +1,261 @@
+.workspace-chat-page {
+	--chat-border: rgba(192, 180, 238, 0.14);
+	min-height: 100vh;
+	background: #100e18;
+	color: #f2efff;
+	padding: 0 clamp(16px, 5vw, 72px) 36px;
+	font-family: "DM Sans", sans-serif;
+}
+
+.workspace-chat-header {
+	display: grid;
+	min-height: 106px;
+	grid-template-columns: 1fr auto 1fr;
+	align-items: center;
+	border-bottom: 1px solid var(--chat-border);
+}
+
+.workspace-chat-back {
+	justify-self: start;
+	color: #b49bdf;
+	font-size: 12px;
+	text-decoration: none;
+}
+
+.workspace-chat-back:hover {
+	color: #e0d1ff;
+}
+
+.workspace-chat-header > div {
+	text-align: center;
+}
+
+.chat-eyebrow {
+	margin: 0 0 6px;
+	color: #9e8abb;
+	font-size: 9px;
+	font-weight: 700;
+	letter-spacing: 1.5px;
+}
+
+.workspace-chat-header h1 {
+	margin: 0;
+	font-family: "Manrope", sans-serif;
+	font-size: 20px;
+	font-weight: 600;
+}
+
+.chat-connection {
+	display: flex;
+	align-items: center;
+	justify-self: end;
+	gap: 7px;
+	margin: 0;
+	color: #aa91c9;
+	font-size: 10px;
+}
+
+.chat-connection span {
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	background: #c79759;
+}
+
+.chat-connection.connected span {
+	background: #60d3a0;
+	box-shadow: 0 0 8px rgba(96, 211, 160, 0.5);
+}
+
+.workspace-chat-panel {
+	display: flex;
+	width: min(850px, 100%);
+	height: calc(100vh - 150px);
+	min-height: 430px;
+	flex-direction: column;
+	margin: 24px auto 0;
+	overflow: hidden;
+	border: 1px solid var(--chat-border);
+	border-radius: 12px;
+	background: #15131e;
+}
+
+.workspace-chat-messages {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: 19px;
+	overflow-y: auto;
+	padding: 22px;
+}
+
+.workspace-chat-message {
+	display: flex;
+	align-items: flex-start;
+	gap: 11px;
+}
+
+.chat-message-avatar {
+	display: grid;
+	width: 32px;
+	height: 32px;
+	flex: 0 0 auto;
+	place-items: center;
+	border: 1px solid rgba(206, 183, 255, 0.25);
+	border-radius: 50%;
+	background: linear-gradient(140deg, #6744a7, #34244e);
+	color: #e8ddff;
+	font-size: 11px;
+	font-weight: 700;
+}
+
+.chat-message-body {
+	min-width: 0;
+	flex: 1;
+}
+
+.chat-message-meta {
+	display: flex;
+	align-items: baseline;
+	gap: 10px;
+}
+
+.chat-message-meta strong {
+	color: #e9e3f4;
+	font-size: 12px;
+	font-weight: 600;
+}
+
+.chat-message-meta time {
+	color: #817a91;
+	font-size: 9px;
+}
+
+.chat-message-body p {
+	margin: 5px 0 0;
+	color: #c3bdce;
+	font-size: 12px;
+	line-height: 1.6;
+	overflow-wrap: anywhere;
+	white-space: pre-wrap;
+}
+
+.chat-empty {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 7px;
+	margin: 0;
+	color: #8e879d;
+	font-size: 11px;
+	text-align: center;
+}
+
+.chat-empty strong {
+	color: #d7d0e4;
+	font-size: 14px;
+}
+
+.workspace-chat-form {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	gap: 10px;
+	border-top: 1px solid var(--chat-border);
+	padding: 15px;
+}
+
+.workspace-chat-form textarea {
+	min-height: 48px;
+	max-height: 130px;
+	resize: vertical;
+	border: 1px solid var(--chat-border);
+	border-radius: 8px;
+	outline: none;
+	background: #100e18;
+	padding: 10px 12px;
+	color: #eee9f5;
+	font: inherit;
+	font-size: 12px;
+}
+
+.workspace-chat-form textarea:focus {
+	border-color: rgba(176, 141, 246, 0.6);
+}
+
+.workspace-chat-form textarea:disabled {
+	cursor: not-allowed;
+	opacity: 0.6;
+}
+
+.workspace-chat-form textarea::placeholder {
+	color: #746e80;
+}
+
+.workspace-chat-form button {
+	align-self: end;
+	min-width: 72px;
+	height: 36px;
+	border: 1px solid #a987f0;
+	border-radius: 7px;
+	background: linear-gradient(105deg, #9d74e8, #8157d4);
+	color: white;
+	cursor: pointer;
+	font: inherit;
+	font-size: 11px;
+	font-weight: 600;
+}
+
+.workspace-chat-form button:disabled {
+	cursor: not-allowed;
+	opacity: 0.5;
+}
+
+.chat-error {
+	grid-column: 1 / -1;
+	margin: 0;
+	color: #ff9aab;
+	font-size: 10px;
+}
+
+.chat-connection-error {
+	padding: 0 15px 10px;
+}
+
+@media (max-width: 560px) {
+	.workspace-chat-page {
+		padding-right: 12px;
+		padding-left: 12px;
+	}
+
+	.workspace-chat-header {
+		min-height: 85px;
+		grid-template-columns: auto 1fr auto;
+		gap: 9px;
+	}
+
+	.workspace-chat-header h1 {
+		font-size: 16px;
+	}
+
+	.workspace-chat-back,
+	.chat-connection {
+		font-size: 9px;
+	}
+
+	.workspace-chat-panel {
+		height: calc(100vh - 120px);
+		min-height: 360px;
+		margin-top: 16px;
+	}
+
+	.workspace-chat-messages {
+		padding: 16px 12px;
+	}
+
+	.chat-message-meta {
+		flex-wrap: wrap;
+		gap: 3px 8px;
+	}
+}

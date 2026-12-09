@@ -1,0 +1,18 @@
+$kind: http-request
+name: ""
+url: localhost:3000/api/auth/login
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"email\":\"alex3@gmail.com\",\r
+
+    \    \"password\":\"todo1234\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2YjBlNzU5YmI0YzQxODdiOWFhMDRiYWUiLCJpYXQiOjE3OTYxOTAwODMsImV4cCI6MTc5NjI3NjQ4M30.TEtFJljbUEEZ9VIs56KXatYMZCckESsF3cWsfGehKOA
+order: 1000
