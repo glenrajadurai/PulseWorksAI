@@ -220,3 +220,111 @@
   message: 'API listening',
   timestamp: '2026-12-09T04:00:55.868Z'
 }
+{
+  message: "Could not start the application Could not connect to any servers in your MongoDB Atlas cluster. One common reason is that you're trying to access the database from an IP that isn't whitelisted. Make sure your current IP address is on your Atlas cluster's IP whitelist: https://www.mongodb.com/docs/atlas/security-whitelist/",
+  stack: "MongooseServerSelectionError: Could not connect to any servers in your MongoDB Atlas cluster. One common reason is that you're trying to access the database from an IP that isn't whitelisted. Make sure your current IP address is on your Atlas cluster's IP whitelist: https://www.mongodb.com/docs/atlas/security-whitelist/\n" +
+    '    at _handleConnectionErrors (C:\\Users\\glenr\\Documents\\IV Semester\\pulseworks-ai-sece\\backend\\node_modules\\mongoose\\lib\\connection.js:1184:11)\n' +
+    '    at NativeConnection.openUri (C:\\Users\\glenr\\Documents\\IV Semester\\pulseworks-ai-sece\\backend\\node_modules\\mongoose\\lib\\connection.js:1115:11)',
+  level: 'error',
+  timestamp: '2026-12-10T09:06:49.161Z'
+}
+{
+  message: "Could not start the application Could not connect to any servers in your MongoDB Atlas cluster. One common reason is that you're trying to access the database from an IP that isn't whitelisted. Make sure your current IP address is on your Atlas cluster's IP whitelist: https://www.mongodb.com/docs/atlas/security-whitelist/",
+  stack: "MongooseServerSelectionError: Could not connect to any servers in your MongoDB Atlas cluster. One common reason is that you're trying to access the database from an IP that isn't whitelisted. Make sure your current IP address is on your Atlas cluster's IP whitelist: https://www.mongodb.com/docs/atlas/security-whitelist/\n" +
+    '    at _handleConnectionErrors (C:\\Users\\glenr\\Documents\\IV Semester\\pulseworks-ai-sece\\backend\\node_modules\\mongoose\\lib\\connection.js:1184:11)\n' +
+    '    at NativeConnection.openUri (C:\\Users\\glenr\\Documents\\IV Semester\\pulseworks-ai-sece\\backend\\node_modules\\mongoose\\lib\\connection.js:1115:11)',
+  level: 'error',
+  timestamp: '2026-12-10T09:09:57.903Z'
+}
+{
+  message: "Could not start the application Could not connect to any servers in your MongoDB Atlas cluster. One common reason is that you're trying to access the database from an IP that isn't whitelisted. Make sure your current IP address is on your Atlas cluster's IP whitelist: https://www.mongodb.com/docs/atlas/security-whitelist/",
+  stack: "MongooseServerSelectionError: Could not connect to any servers in your MongoDB Atlas cluster. One common reason is that you're trying to access the database from an IP that isn't whitelisted. Make sure your current IP address is on your Atlas cluster's IP whitelist: https://www.mongodb.com/docs/atlas/security-whitelist/\n" +
+    '    at _handleConnectionErrors (C:\\Users\\glenr\\Documents\\IV Semester\\pulseworks-ai-sece\\backend\\node_modules\\mongoose\\lib\\connection.js:1184:11)\n' +
+    '    at NativeConnection.openUri (C:\\Users\\glenr\\Documents\\IV Semester\\pulseworks-ai-sece\\backend\\node_modules\\mongoose\\lib\\connection.js:1115:11)',
+  level: 'error',
+  timestamp: '2026-12-10T09:25:29.912Z'
+}
+{
+  message: "Could not start the application Could not connect to any servers in your MongoDB Atlas cluster. One common reason is that you're trying to access the database from an IP that isn't whitelisted. Make sure your current IP address is on your Atlas cluster's IP whitelist: https://www.mongodb.com/docs/atlas/security-whitelist/",
+  stack: "MongooseServerSelectionError: Could not connect to any servers in your MongoDB Atlas cluster. One common reason is that you're trying to access the database from an IP that isn't whitelisted. Make sure your current IP address is on your Atlas cluster's IP whitelist: https://www.mongodb.com/docs/atlas/security-whitelist/\n" +
+    '    at _handleConnectionErrors (C:\\Users\\glenr\\Documents\\IV Semester\\pulseworks-ai-sece\\backend\\node_modules\\mongoose\\lib\\connection.js:1184:11)\n' +
+    '    at NativeConnection.openUri (C:\\Users\\glenr\\Documents\\IV Semester\\pulseworks-ai-sece\\backend\\node_modules\\mongoose\\lib\\connection.js:1115:11)',
+  level: 'error',
+  timestamp: '2026-12-10T09:29:36.282Z'
+}
+{
+  message: "Could not start the application Could not connect to any servers in your MongoDB Atlas cluster. One common reason is that you're trying to access the database from an IP that isn't whitelisted. Make sure your current IP address is on your Atlas cluster's IP whitelist: https://www.mongodb.com/docs/atlas/security-whitelist/",
+  stack: "MongooseServerSelectionError: Could not connect to any servers in your MongoDB Atlas cluster. One common reason is that you're trying to access the database from an IP that isn't whitelisted. Make sure your current IP address is on your Atlas cluster's IP whitelist: https://www.mongodb.com/docs/atlas/security-whitelist/\n" +
+    '    at _handleConnectionErrors (C:\\Users\\glenr\\Documents\\IV Semester\\pulseworks-ai-sece\\backend\\node_modules\\mongoose\\lib\\connection.js:1184:11)\n' +
+    '    at NativeConnection.openUri (C:\\Users\\glenr\\Documents\\IV Semester\\pulseworks-ai-sece\\backend\\node_modules\\mongoose\\lib\\connection.js:1115:11)',
+  level: 'error',
+  timestamp: '2026-12-10T09:34:15.009Z'
+}
+{
+  message: "Could not start the application Could not connect to any servers in your MongoDB Atlas cluster. One common reason is that you're trying to access the database from an IP that isn't whitelisted. Make sure your current IP address is on your Atlas cluster's IP whitelist: https://www.mongodb.com/docs/atlas/security-whitelist/",
+  stack: "MongooseServerSelectionError: Could not connect to any servers in your MongoDB Atlas cluster. One common reason is that you're trying to access the database from an IP that isn't whitelisted. Make sure your current IP address is on your Atlas cluster's IP whitelist: https://www.mongodb.com/docs/atlas/security-whitelist/\n" +
+    '    at _handleConnectionErrors (C:\\Users\\glenr\\Documents\\IV Semester\\pulseworks-ai-sece\\backend\\node_modules\\mongoose\\lib\\connection.js:1184:11)\n' +
+    '    at NativeConnection.openUri (C:\\Users\\glenr\\Documents\\IV Semester\\pulseworks-ai-sece\\backend\\node_modules\\mongoose\\lib\\connection.js:1115:11)',
+  level: 'error',
+  timestamp: '2026-12-10T09:37:43.885Z'
+}
+{
+  message: 'MongoDB connected',
+  level: 'info',
+  timestamp: '2026-12-10T09:41:08.077Z'
+}
+{
+  url: 'http://localhost:3000',
+  level: 'info',
+  message: 'API listening',
+  timestamp: '2026-12-10T09:41:08.096Z'
+}
+{
+  method: 'GET',
+  path: '/',
+  level: 'info',
+  message: 'HTTP request received',
+  timestamp: '2026-12-10T09:41:24.556Z'
+}
+{
+  method: 'GET',
+  path: '/',
+  level: 'info',
+  message: 'HTTP request received',
+  timestamp: '2026-12-10T09:42:15.923Z'
+}
+{
+  method: 'GET',
+  path: '/api/health',
+  level: 'info',
+  message: 'HTTP request received',
+  timestamp: '2026-12-10T09:42:18.929Z'
+}
+{
+  method: 'GET',
+  path: '/api/tasks',
+  level: 'info',
+  message: 'HTTP request received',
+  timestamp: '2026-12-10T09:42:21.579Z'
+}
+{
+  method: 'GET',
+  path: '/favicon.ico',
+  level: 'info',
+  message: 'HTTP request received',
+  timestamp: '2026-12-10T09:42:21.705Z'
+}
+{
+  method: 'GET',
+  path: '/api/health',
+  level: 'info',
+  message: 'HTTP request received',
+  timestamp: '2026-12-10T09:42:27.012Z'
+}
+{
+  method: 'GET',
+  path: '/api/users',
+  level: 'info',
+  message: 'HTTP request received',
+  timestamp: '2026-12-10T09:42:32.182Z'
+}

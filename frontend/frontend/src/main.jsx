@@ -27,3 +27,7 @@ createRoot(document.getElementById('root')).render(
     </Routes>
   </BrowserRouter>
 )
+
+// build command
+//docker build -t pulsework-ai .
+//api testing

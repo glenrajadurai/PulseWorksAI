@@ -4,7 +4,7 @@ import taskRouter from "../routes/tasks.js"
 import authRouter from "../routes/auth.js"
 
 import requireAuth from "./middlewares/auth.js";
-import {describe, expect} from "@jest/globals"
+import {describe, expect, test} from "@jest/globals"
 import {MongoMemoryServer} from "mongodb-memory-server";
 import request from supertest;
 import jwt from "jsonwebtoken";
@@ -36,7 +36,21 @@ describe("test taks based api calls/path",()=>{
                     "owner":owner
                 }
             );
+        
         expect(response.body.title).toBe("Task 1 from the test API")
+        expect(response.body.userId).toBe(owner);
+    });
+
+    test("Task title is missing/empty",async ()=>{
+        const response=await request(app).
+            post("/api/tasks").
+            set({"Authorization":`Bearer <token>`}).
+            receive(
+                {
+                    "title":{}
+                }
+            )
+        expect(response.body.title).not.toBeNull("enter task with title")
         expect(response.body.userId).toBe(owner);
     })
 })

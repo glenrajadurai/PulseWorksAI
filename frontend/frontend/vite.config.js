@@ -8,4 +8,8 @@ export default defineConfig({
   resolve: {
     dedupe: ['react', 'react-dom'],
   },
+  server: {
+    host: true, // Exposes Vite to Docker/localhost
+    port: 5173
+  }
 })

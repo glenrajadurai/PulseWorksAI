@@ -1,0 +1,21 @@
+services:
+  frontend:
+    build: 
+      context: ./frontend
+    container_name: pulseworks-frontend-container
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+
+  backend:
+    build: 
+      context: ./backend
+    container_name: pulseworks-backend-container
+    ports:
+      - "3000:3000"
+    env_file: ./backend/.env
+ 
+
+# docker run --name -p -d
+#docker run --name nginx-frontend -p 8080
