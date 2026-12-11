@@ -90,6 +90,29 @@ app.use("/api/workspace", requireAuth, workSpace)
 
 const PORT = process.env.PORT || 3000;
 
+let shuttingDown = false;
+const shutdown = (signal) => {
+    if (shuttingDown) return;
+    shuttingDown = true;
+    logger.info("Shutdown requested", { signal });
+    io.close(async (error) => {
+        if (error) {
+            logger.error("Could not close the HTTP server", { message: error.message, stack: error.stack });
+            process.exitCode = 1;
+        }
+        try {
+            await mongoose.disconnect();
+            logger.info("Application shutdown complete");
+        } catch (error) {
+            logger.error("Application shutdown failed", { message: error.message, stack: error.stack });
+            process.exitCode = 1;
+        }
+    });
+};
+
+process.once("SIGTERM", shutdown);
+process.once("SIGINT", shutdown);
+
 mongoose.connect(process.env.MONGO_URI).then(() => {
     logger.info("MongoDB connected");
     server.listen(PORT, "0.0.0.0", () => {
