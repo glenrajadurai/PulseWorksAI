@@ -88,15 +88,18 @@ app.use("/api/ai", requireAuth, aiRateLimiter, aiRouter);
 app.use("/api/workspace", requireAuth, workSpace)
 
 
+const PORT = process.env.PORT || 3000;
+
 mongoose.connect(process.env.MONGO_URI).then(() => {
     logger.info("MongoDB connected");
-    server.listen(3000, () => {
-        logger.info("API listening", { url: "http://localhost:3000" });
+    server.listen(PORT, "0.0.0.0", () => {
+        logger.info("API listening", { port: PORT });
     });
 }).catch((error) => {
     logger.error("Could not start the application", { message: error.message, stack: error.stack });
     process.exit(1);
-})
+});
+
 
 app.get("/", (req, res) => {
     // Task.find({user.js})
