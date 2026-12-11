@@ -76,9 +76,10 @@ app.use((req, res, next) => {
 });
 
 app.get("/api/health", (req, res) => {
-    res.json({
+    const databaseConnected = mongoose.connection.readyState === 1;
+    res.status(databaseConnected ? 200 : 503).json({
         application: "Pulse",
-        status: "running"
+        status: databaseConnected ? "running" : "starting"
     });
 });
 
@@ -91,37 +92,61 @@ app.use("/api/workspace", requireAuth, workSpace)
 const PORT = process.env.PORT || 3000;
 
 let shuttingDown = false;
-const shutdown = (signal) => {
-    if (shuttingDown) return;
-    shuttingDown = true;
-    logger.info("Shutdown requested", { signal });
-    io.close(async (error) => {
+const closeServer = () => new Promise((resolve) => {
+    if (!server.listening) {
+        resolve();
+        return;
+    }
+
+    io.close((error) => {
         if (error) {
             logger.error("Could not close the HTTP server", { message: error.message, stack: error.stack });
             process.exitCode = 1;
         }
-        try {
-            await mongoose.disconnect();
-            logger.info("Application shutdown complete");
-        } catch (error) {
-            logger.error("Application shutdown failed", { message: error.message, stack: error.stack });
-            process.exitCode = 1;
-        }
+        resolve();
     });
+});
+
+const shutdown = async (signal) => {
+    if (shuttingDown) return;
+    shuttingDown = true;
+    logger.info("Shutdown requested", { signal });
+    await closeServer();
+    try {
+        await mongoose.disconnect();
+        logger.info("Application shutdown complete");
+    } catch (error) {
+        logger.error("Application shutdown failed", { message: error.message, stack: error.stack });
+        process.exitCode = 1;
+    }
 };
 
 process.once("SIGTERM", shutdown);
 process.once("SIGINT", shutdown);
 
-mongoose.connect(process.env.MONGO_URI).then(() => {
-    logger.info("MongoDB connected");
-    server.listen(PORT, "0.0.0.0", () => {
+const start = async () => {
+    try {
+        await new Promise((resolve, reject) => {
+            server.once("error", reject);
+            server.listen(PORT, "0.0.0.0", resolve);
+        });
         logger.info("API listening", { port: PORT });
-    });
-}).catch((error) => {
-    logger.error("Could not start the application", { message: error.message, stack: error.stack });
-    process.exit(1);
-});
+
+        await mongoose.connect(process.env.MONGO_URI);
+        if (shuttingDown) {
+            await mongoose.disconnect();
+            return;
+        }
+        logger.info("MongoDB connected");
+    } catch (error) {
+        if (shuttingDown) return;
+        logger.error("Could not start the application", { message: error.message, stack: error.stack });
+        process.exitCode = 1;
+        await shutdown("startup failure");
+    }
+};
+
+start();
 
 
 app.get("/", (req, res) => {
