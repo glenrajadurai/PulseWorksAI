@@ -1,0 +1,17 @@
+name: This is ci file
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  sample-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: I need to print something
+        run: echo 'I am printing it via the github actions'
+
+      - name: I can make ci checks
+        run: echo 'ci validations goes here'

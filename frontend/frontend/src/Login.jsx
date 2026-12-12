@@ -1,5 +1,5 @@
 import { useLocation, useNavigate } from "react-router"
-import axios from "axios";
+import api from "./api";
 const NAVY = "#142D4E"
 
 const Login = () => {
@@ -10,7 +10,7 @@ const Login = () => {
     const data = Object.fromEntries(new FormData(event.currentTarget));
 
     try {
-      const res = await axios.post("http://localhost:3000/api/auth/login", data);
+      const res = await api.post("/api/auth/login", data);
       localStorage.setItem("token", res.data.token);
       navigate(location.state?.from?.pathname || "/task", { replace: true });
     } catch (error) {

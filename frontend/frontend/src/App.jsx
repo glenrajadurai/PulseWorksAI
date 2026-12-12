@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
+import api from "./api";
 
-const API_URL = "mongodb://localhost:27017/pulseworks-ai-sece";
+const API_PATH = "/api/tasks";
 
 const App = () => {
   const [tasks, setTasks] = useState([]);
@@ -15,8 +16,7 @@ const App = () => {
   // 1. READ: Fetch all tasks
   const fetchTasks = async () => {
     try {
-      const response = await fetch(API_URL);
-      const data = await response.json();
+      const { data } = await api.get(API_PATH);
       setTasks(data);
     } catch (error) {
       console.error("Error fetching tasks:", error);
@@ -43,11 +43,7 @@ const App = () => {
     if (editingId) {
       // UPDATE (PUT)
       try {
-        await fetch(`${API_URL}`, {
-          method: "PUT",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(formData)
-        });
+        await api.put(`${API_PATH}/${editingId}`, formData);
         setEditingId(null);
         resetForm();
         fetchTasks();
@@ -57,11 +53,7 @@ const App = () => {
     } else {
       // CREATE (POST)
       try {
-        await fetch(API_URL, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(formData)
-        });
+        await api.post(API_PATH, formData);
         resetForm();
         fetchTasks();
       } catch (error) {
@@ -72,7 +64,7 @@ const App = () => {
 
   // 3. EDIT: populate form with selected task details
   const handleEdit = (task) => {
-    setEditingId(task.id);
+    setEditingId(task._id);
     setFormData({
       title: task.title,
       description: task.description || "",
@@ -84,9 +76,7 @@ const App = () => {
   // 4. DELETE
   const handleDelete = async (id) => {
     try {
-      await fetch(`${API_URL}`, {
-        method: "DELETE"
-      });
+      await api.delete(`${API_PATH}/${id}`);
       fetchTasks();
     } catch (error) {
       console.error("Error deleting task:", error);

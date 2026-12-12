@@ -328,3 +328,61 @@
   message: 'HTTP request received',
   timestamp: '2026-12-10T09:42:32.182Z'
 }
+{
+  port: 3000,
+  level: 'info',
+  message: 'API listening',
+  timestamp: '2026-12-11T15:03:50.276Z'
+}
+{
+  port: 3000,
+  level: 'info',
+  message: 'API listening',
+  timestamp: '2026-12-11T15:03:52.858Z'
+}
+{
+  message: "Could not start the application Could not connect to any servers in your MongoDB Atlas cluster. One common reason is that you're trying to access the database from an IP that isn't whitelisted. Make sure your current IP address is on your Atlas cluster's IP whitelist: https://www.mongodb.com/docs/atlas/security-whitelist/",
+  stack: "MongooseServerSelectionError: Could not connect to any servers in your MongoDB Atlas cluster. One common reason is that you're trying to access the database from an IP that isn't whitelisted. Make sure your current IP address is on your Atlas cluster's IP whitelist: https://www.mongodb.com/docs/atlas/security-whitelist/\n" +
+    '    at _handleConnectionErrors (C:\\Users\\glenr\\Documents\\IV Semester\\pulseworks-ai-sece\\backend\\node_modules\\mongoose\\lib\\connection.js:1184:11)\n' +
+    '    at NativeConnection.openUri (C:\\Users\\glenr\\Documents\\IV Semester\\pulseworks-ai-sece\\backend\\node_modules\\mongoose\\lib\\connection.js:1115:11)\n' +
+    '    at async start (file:///C:/Users/glenr/Documents/IV%20Semester/pulseworks-ai-sece/backend/src/server.js:135:9)',
+  level: 'error',
+  timestamp: '2026-12-11T15:04:23.001Z'
+}
+{
+  signal: 'startup failure',
+  level: 'info',
+  message: 'Shutdown requested',
+  timestamp: '2026-12-11T15:04:23.002Z'
+}
+{
+  message: 'Application shutdown complete',
+  level: 'info',
+  timestamp: '2026-12-11T15:04:23.008Z'
+}
+{
+  port: 3000,
+  level: 'info',
+  message: 'API listening',
+  timestamp: '2026-12-11T15:16:18.449Z'
+}
+{
+  message: "Could not start the application Could not connect to any servers in your MongoDB Atlas cluster. One common reason is that you're trying to access the database from an IP that isn't whitelisted. Make sure your current IP address is on your Atlas cluster's IP whitelist: https://www.mongodb.com/docs/atlas/security-whitelist/",
+  stack: "MongooseServerSelectionError: Could not connect to any servers in your MongoDB Atlas cluster. One common reason is that you're trying to access the database from an IP that isn't whitelisted. Make sure your current IP address is on your Atlas cluster's IP whitelist: https://www.mongodb.com/docs/atlas/security-whitelist/\n" +
+    '    at _handleConnectionErrors (C:\\Users\\glenr\\Documents\\IV Semester\\pulseworks-ai-sece\\backend\\node_modules\\mongoose\\lib\\connection.js:1184:11)\n' +
+    '    at NativeConnection.openUri (C:\\Users\\glenr\\Documents\\IV Semester\\pulseworks-ai-sece\\backend\\node_modules\\mongoose\\lib\\connection.js:1115:11)\n' +
+    '    at async start (file:///C:/Users/glenr/Documents/IV%20Semester/pulseworks-ai-sece/backend/src/server.js:135:9)',
+  level: 'error',
+  timestamp: '2026-12-11T15:16:48.685Z'
+}
+{
+  signal: 'startup failure',
+  level: 'info',
+  message: 'Shutdown requested',
+  timestamp: '2026-12-11T15:16:48.688Z'
+}
+{
+  message: 'Application shutdown complete',
+  level: 'info',
+  timestamp: '2026-12-11T15:16:48.693Z'
+}

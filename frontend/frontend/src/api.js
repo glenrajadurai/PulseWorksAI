@@ -1,6 +1,6 @@
 import axios from "axios";
-
-const api = axios.create({ baseURL: "http://localhost:3000" })
+export const apiUrl = (import.meta.env.VITE_API_URL || "http://localhost:3000").replace(/\/+$/, "");
+const api = axios.create({ baseURL: apiUrl })
 //runs before every request:attach the token if we have one
 api.interceptors.request.use((config) => {
     const token = localStorage.getItem("token")

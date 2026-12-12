@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react"
 import { NavLink, useParams } from "react-router"
 import { io } from "socket.io-client"
-import api from "./api"
+import api, { apiUrl } from "./api"
 import "./WorkspaceChat.css"
 
 const addMessages = (currentMessages, newMessages) => {
@@ -28,7 +28,7 @@ const WorkspaceChat = () => {
 
 	useEffect(() => {
 		let isCurrent = true
-		const socket = io("http://localhost:3000", {
+		const socket = io(apiUrl, {
 			autoConnect: false,
 			auth: { token: localStorage.getItem("token") },
 		})

@@ -1,6 +1,6 @@
 import { useState } from "react";
-import axios from "axios";
 import { useNavigate } from "react-router";
+import api from "./api";
 const NAVY = "#142D4E";
 
 const Signup = () => {
@@ -11,7 +11,7 @@ const Signup = () => {
     setError("");
     const data = Object.fromEntries(new FormData(event.currentTarget));
     try {
-      await axios.post("http://localhost:3000/api/auth/signup", data);
+      await api.post("/api/auth/signup", data);
       alert("Signup successful, redirecting you to login page");
       navigate("/login");
     } catch (err) {

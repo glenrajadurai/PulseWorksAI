@@ -1,43 +1,65 @@
-//await should be always called in an async function
 import { Router } from "express"
 import bcrypt from "bcrypt"
 import User from "../src/models/User.js"
-import jwt from "jsonwebtoken"
+import { rateLimit } from "express-rate-limit"
+import { signToken } from "../src/config/jwt.js"
 
 const router = Router();
-
-router.post("/signup", async (req, res) => {
-    const { name, email, password } = req.body;
-
-    if (!name || !email || !password)
-        return res.status(400).json({ message: "Name,email and password are registered" });
-    if (password.length < 8)
-        return res.status(400).json({ message: "password must be atleast 8 characters" });
-
-    const passwordHash = await bcrypt.hash(password, 10);
-    const user = await User.create({ name, email, passwordHash });
-    res.status(201).json({
-        message: "Account created",
-        user: user
-    });
+const authRateLimit = rateLimit({
+    windowMs: 15 * 60 * 1000,
+    limit: 10,
+    standardHeaders: true,
+    legacyHeaders: false
 });
 
-router.post("/login", async (req, res) => {
-    const { email, password } = req.body;
-    if (!email || !password)
-        return res.status(400).json({ message: "invalid email or password" });
-    const user = await User.findOne({ email: email })
-    if (!user)
-        return res.status(401).json({ message: "Invalid email or password" });
+const publicUser = (user) => ({
+    id: user._id,
+    name: user.name,
+    email: user.email
+});
+
+router.post("/signup", authRateLimit, async (req, res) => {
+    const name = typeof req.body?.name === "string" ? req.body.name.trim() : "";
+    const email = typeof req.body?.email === "string" ? req.body.email.trim().toLowerCase() : "";
+    const password = typeof req.body?.password === "string" ? req.body.password : "";
+
+    if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !password) {
+        return res.status(400).json({ message: "A name, valid email and password are required." });
+    }
+    if (password.length < 8 || Buffer.byteLength(password) > 72) {
+        return res.status(400).json({ message: "Password must be 8–72 bytes long." });
+    }
+
+    const passwordHash = await bcrypt.hash(password, 10);
+    try {
+        const user = await User.create({ name, email, passwordHash });
+        return res.status(201).json({ message: "Account created.", user: publicUser(user) });
+    } catch (error) {
+        if (error.code === 11000) {
+            return res.status(409).json({ message: "An account with this email already exists." });
+        }
+        throw error;
+    }
+});
+
+router.post("/login", authRateLimit, async (req, res) => {
+    const email = typeof req.body?.email === "string" ? req.body.email.trim().toLowerCase() : "";
+    const password = typeof req.body?.password === "string" ? req.body.password : "";
+    if (!email || !password) {
+        return res.status(401).json({ message: "Invalid email or password." });
+    }
+
+    const user = await User.findOne({ email }).select("+passwordHash");
+    if (!user) {
+        return res.status(401).json({ message: "Invalid email or password." });
+    }
     const isMatch = await bcrypt.compare(password, user.passwordHash);
-    if (!isMatch)
-        return res.status(401).json({ message: "invalid email or password" });
-    const token = jwt.sign(
-        { userId: user._id, role: user.role },
-        'some-random-long-string',
-        { expiresIn: "1d" }
-    );
-    res.json({ token, user });
+    if (!isMatch) {
+        return res.status(401).json({ message: "Invalid email or password." });
+    }
+
+    const token = signToken({ userId: user._id.toString() });
+    return res.json({ token, user: publicUser(user) });
 });
 
 export default router

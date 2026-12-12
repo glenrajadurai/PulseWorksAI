@@ -28,7 +28,13 @@ cloudinary.config({
 
 const app = express();
 const server = http.createServer(app)
-const io = new Server(server, { cors: { origin: true } });
+const frontendOrigins = [
+    "http://localhost:5173",
+    process.env.CLIENT_URL,
+    process.env.FRONTEND_URL
+].filter(Boolean).map((origin) => new URL(origin).origin);
+const corsOptions = { origin: frontendOrigins, credentials: true };
+const io = new Server(server, { cors: corsOptions });
 socketHandler(io);
 
 io.use(socketAuth);
@@ -67,7 +73,7 @@ app.use(
 // })
 
 app.use(express.json());
-app.use(cors())
+app.use(cors(corsOptions))
 // app.set("etag", false);
 //middleware
 app.use((req, res, next) => {
@@ -75,7 +81,11 @@ app.use((req, res, next) => {
     next();
 });
 
-app.get("/api/health", (req, res) => {
+app.get("/health", (_req, res) => {
+    res.status(200).json({ status: "ok" });
+});
+
+app.get("/api/health", (_req, res) => {
     const databaseConnected = mongoose.connection.readyState === 1;
     res.status(databaseConnected ? 200 : 503).json({
         application: "Pulse",
@@ -90,6 +100,7 @@ app.use("/api/workspace", requireAuth, workSpace)
 
 
 const PORT = process.env.PORT || 3000;
+const HOST = "0.0.0.0";
 
 let shuttingDown = false;
 const closeServer = () => new Promise((resolve) => {
@@ -124,29 +135,37 @@ const shutdown = async (signal) => {
 process.once("SIGTERM", shutdown);
 process.once("SIGINT", shutdown);
 
-const start = async () => {
-    try {
-        await new Promise((resolve, reject) => {
-            server.once("error", reject);
-            server.listen(PORT, "0.0.0.0", resolve);
-        });
-        logger.info("API listening", { port: PORT });
+server.on("error", (error) => {
+    logger.error("HTTP server failed", { message: error.message, stack: error.stack });
+    process.exitCode = 1;
+    shutdown("HTTP server failure");
+});
 
-        await mongoose.connect(process.env.MONGO_URI);
-        if (shuttingDown) {
-            await mongoose.disconnect();
-            return;
-        }
-        logger.info("MongoDB connected");
-    } catch (error) {
-        if (shuttingDown) return;
-        logger.error("Could not start the application", { message: error.message, stack: error.stack });
+server.listen(PORT, HOST, () => {
+    logger.info("API listening", { host: HOST, port: PORT });
+
+    const mongoUri = process.env.MONGO_URI?.trim();
+    if (!mongoUri) {
+        logger.error("Could not connect to MongoDB: MONGO_URI is required");
         process.exitCode = 1;
-        await shutdown("startup failure");
+        shutdown("missing MONGO_URI");
+        return;
     }
-};
 
-start();
+    mongoose.connect(mongoUri)
+        .then(async () => {
+            if (shuttingDown) {
+                await mongoose.disconnect();
+                return;
+            }
+            logger.info("MongoDB connected");
+        })
+        .catch(async (error) => {
+            logger.error("Could not connect to MongoDB", { message: error.message, stack: error.stack });
+            process.exitCode = 1;
+            await shutdown("MongoDB connection failure");
+        });
+});
 
 
 app.get("/", (req, res) => {
