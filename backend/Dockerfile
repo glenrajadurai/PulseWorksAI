@@ -4,8 +4,10 @@ WORKDIR /build
 
 COPY package.json package-lock.json .
 
-RUN npm install
+RUN npm ci
 
 COPY . .
+
+EXPOSE 10000
 
 CMD ["npm", "start"]

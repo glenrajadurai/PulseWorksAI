@@ -1,7 +1,9 @@
 import { Router } from "express";
+import mongoose from "mongoose";
 import multer from "multer";
 import { v2 as cloudinary } from "cloudinary";
 import Task from "../src/models/Task.js";
+import WorkspaceUser from "../src/models/wsUserMap.js";
 import requireAuth from "../src/middlewares/auth.js";
 
 const router = Router()
@@ -62,33 +64,54 @@ let tasks = [{
 let nextId = 3
 
 // /api/tasks/
-router.get("/", (req, res) => {
-    Task.find().then((result) => {
-        res.json(result)
-    }).catch((err) => {
-        res.status(400).json(err)
-    })
+router.get("/", async (req, res) => {
+    try {
+        const workspaceIds = await WorkspaceUser.distinct("workspaceId", { userId: req.user.userId });
+        const filter = workspaceIds.length
+            ? {
+                $or: [
+                    { userId: req.user.userId },
+                    { workspaceId: { $in: workspaceIds }, taskVisibility: "Public" }
+                ]
+            }
+            : { userId: req.user.userId };
+        return res.json(await Task.find(filter));
+    } catch (error) {
+        console.error("Failed to load tasks:", error);
+        return res.status(500).json({ message: "Failed to load tasks." });
+    }
 });
 
-// /api/task/:id
-router.get("/:id", (req, res) => {
-
-    Task.findById(req.params.id).then((task) => {
-        if (!task) return res.status(404).json({ message: "Task not found" })
-        res.json(task)
-    }).catch((err) => res.status(400).json({ error: err.message }))
-
-    // const task=tasks.find((el)=>el.id === Number(req.params.id))
-    // if (!task)
-    //     res.status(404).json({message:"Task not found"})
-
-    // res.json(task);
+router.get("/:id", async (req, res) => {
+    if (!mongoose.isValidObjectId(req.params.id)) {
+        return res.status(400).json({ message: "A valid task ID is required." });
+    }
+    try {
+        const workspaceIds = await WorkspaceUser.distinct("workspaceId", { userId: req.user.userId });
+        const task = await Task.findOne({
+            _id: req.params.id,
+            $or: [
+                { userId: req.user.userId },
+                { workspaceId: { $in: workspaceIds }, taskVisibility: "Public" }
+            ]
+        });
+        if (!task) {
+            return res.status(404).json({ message: "Task not found." });
+        }
+        return res.json(task);
+    } catch (error) {
+        console.error("Failed to load task:", error);
+        return res.status(500).json({ message: "Failed to load task." });
+    }
 });
 
 router.post("/", requireAuth, handleImageUpload, async (req, res) => {
-    const { title, description = '', status = 'To do', owner } = req.body
-    if (!title?.trim() || !owner?.trim()) {
+    const { title, description = '', status = 'To do', owner } = req.body ?? {};
+    if (typeof title !== "string" || !title.trim() || typeof owner !== "string" || !owner.trim()) {
         return res.status(400).json({ message: "Title and owner are required." });
+    }
+    if (typeof description !== "string") {
+        return res.status(400).json({ message: "Description must be a string." });
     }
 
     let uploadedImage;
@@ -131,85 +154,97 @@ router.post("/", requireAuth, handleImageUpload, async (req, res) => {
     // }]
 })
 
-router.post("/wsTask", (req, res) => {
-    const { title, description = "", status = 'To do', owner, workSpaceId } = req.body
-    Task.insertOne({
-        title: title,
-        description: description,
-        status: status,
-        owner: owner,
-        userId: req.user.userId,
-        workspaceId: workSpaceId,
-        taskVisibility: "Public"
-    }).then((result)=>{
-        const workspaceHandler=req.app.get("workspaceHandler");
-        workspaceHandler.broadCastEvent(workSpaceId,"new task",result);
-        res.status(201).json(result)
-    }).catch((err)=>{
-        console.log(err)
-        res.status(400).json({error:err})
-    })
+router.post("/wsTask", async (req, res) => {
+    const { title, description = "", status = "To do", owner, workSpaceId } = req.body ?? {};
+    if (!mongoose.isValidObjectId(workSpaceId)
+        || typeof title !== "string" || !title.trim()
+        || typeof owner !== "string" || !owner.trim()
+        || typeof description !== "string") {
+        return res.status(400).json({ message: "Valid workspace, title, owner and description are required." });
+    }
+
+    try {
+        const membership = await WorkspaceUser.findOne({
+            userId: req.user.userId,
+            workspaceId: workSpaceId
+        });
+        if (!membership) {
+            return res.status(403).json({ message: "You are not a member of this workspace." });
+        }
+
+        const task = await Task.create({
+            title: title.trim(),
+            description,
+            status,
+            owner: owner.trim(),
+            userId: req.user.userId,
+            workspaceId: workSpaceId,
+            taskVisibility: "Public"
+        });
+        req.app.get("workspaceHandler")?.broadCastEvent(workSpaceId, "new task", task);
+        return res.status(201).json(task);
+    } catch (error) {
+        console.error("Failed to create workspace task:", error);
+        return res.status(500).json({ message: "Failed to create workspace task." });
+    }
 })
 
-router.put("/:id", (req, res) => {
-    Task.findByIdAndUpdate(
-        req.params.id,
-        { $set: req.body },
-        {
-            returnDocument: "after",
-            runValidators: true
+router.put("/:id", async (req, res) => {
+    if (!mongoose.isValidObjectId(req.params.id)) {
+        return res.status(400).json({ message: "A valid task ID is required." });
+    }
+
+    const body = req.body && typeof req.body === "object" && !Array.isArray(req.body) ? req.body : {};
+    const updates = {};
+    for (const field of ["title", "description", "status", "owner"]) {
+        if (Object.prototype.hasOwnProperty.call(body, field)) {
+            updates[field] = body[field];
         }
-    ).then((result) => {
-        if (!result) {
-            res.status(404).json({ message: "Task not found" })
+    }
+    if (Object.keys(updates).length === 0) {
+        return res.status(400).json({ message: "At least one editable task field is required." });
+    }
+    if (("title" in updates && (typeof updates.title !== "string" || !updates.title.trim()))
+        || ("owner" in updates && (typeof updates.owner !== "string" || !updates.owner.trim()))
+        || ("description" in updates && typeof updates.description !== "string")) {
+        return res.status(400).json({ message: "Task fields have invalid values." });
+    }
+    if (typeof updates.title === "string") updates.title = updates.title.trim();
+    if (typeof updates.owner === "string") updates.owner = updates.owner.trim();
+
+    try {
+        const task = await Task.findOneAndUpdate(
+            { _id: req.params.id, userId: req.user.userId },
+            { $set: updates },
+            { new: true, runValidators: true }
+        );
+        if (!task) {
+            return res.status(404).json({ message: "Task not found." });
         }
-        res.json({ message: "Updated successfully", })
-    }).catch((err) => {
-        res.status(400).json({ error: err })
-    })
-    // const { title, description = "", status = "todo", owner } = req.body;
-    // const id = Number(req.params.id);
-    // const existingIndex = tasks.findIndex((el) => el.id === id);
-
-    // if (existingIndex === -1) {
-    //     return res.status(404).json({ message: "Task not found" });
-    // }
-
-    // tasks[existingIndex] = {
-    //     ...tasks[existingIndex],
-    //     ...(title !== undefined && { title }),
-    //     ...(description !== undefined && { description }),
-    //     ...(status !== undefined && { status }),
-    //     ...(owner !== undefined && { owner })
-    // };
-
-    // res.json({
-    //     message: "Task update",
-    //     updatedTask: tasks[existingIndex]
-    // });
+        return res.json({ message: "Task updated successfully.", task });
+    } catch (error) {
+        console.error("Failed to update task:", error);
+        return res.status(400).json({ message: "Failed to update task." });
+    }
 });
 
-router.delete("/:id", (req, res) => {
-    Task.findByIdAndDelete(req.params.id).then((result) => {
-        if (!result) {
-            res.status(404).json({ message: "task not found" })
+router.delete("/:id", async (req, res) => {
+    if (!mongoose.isValidObjectId(req.params.id)) {
+        return res.status(400).json({ message: "A valid task ID is required." });
+    }
+    try {
+        const task = await Task.findOneAndDelete({
+            _id: req.params.id,
+            userId: req.user.userId
+        });
+        if (!task) {
+            return res.status(404).json({ message: "Task not found." });
         }
-        res.json({ message: "Deleted successfully" })
-    }).catch((err) => {
-        res.status(400).json({ error: err })
-    })
-    // const id = Number(req.params.id);
-    // const taskIndex = tasks.findIndex((el) => el.id === id);
-
-    // if (taskIndex === -1) {
-    //     return res.status(404).json({ message: "Delete cannot be performed. Task not found" });
-    // }
-
-    // tasks = tasks.filter((el) => el.id !== id);
-    // res.json({
-    //     message: "Successfully deleted",
-    //     tasks: tasks
-    // });
+        return res.json({ message: "Task deleted successfully." });
+    } catch (error) {
+        console.error("Failed to delete task:", error);
+        return res.status(500).json({ message: "Failed to delete task." });
+    }
 });
 
 // router.put("/:id",(req,res)=>{

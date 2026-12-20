@@ -15,6 +15,7 @@ import socketAuth from "./sockets/socketAuth.js";
 import socketHandler from "./sockets/socketHandler.js";
 import workspaceHandler from "./sockets/workspaceHandler.js";
 import logger from "./config/logger.js";
+import { validateJwtSecret } from "./config/jwt.js";
 import morgan from "morgan"
 // import { stream } from "winston";
 // import { write } from "fs";
@@ -27,9 +28,11 @@ cloudinary.config({
 });
 
 const app = express();
+validateJwtSecret();
 const server = http.createServer(app)
 const frontendOrigins = [
     "http://localhost:5173",
+    "http://0.0.0.0:5173",
     process.env.CLIENT_URL,
     process.env.FRONTEND_URL
 ].filter(Boolean).map((origin) => new URL(origin).origin);

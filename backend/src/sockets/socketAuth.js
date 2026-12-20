@@ -1,14 +1,14 @@
-import jwt from "jsonwebtoken"
+import { verifyToken } from "../config/jwt.js";
 
-const socketAuth=(socket,next)=>{
+const socketAuth = (socket,next)=>{
     const token = socket.handshake.auth?.token;
-    if (!token){
+    if (typeof token !== "string" || !token) {
         return next(new Error("Not authenticated"));
     }
     try {
-        socket.data.user = jwt.verify(token,'some-random-long-string');
+        socket.data.user = verifyToken(token);
         next();
-    } catch (error) {
+    } catch {
         next(new Error("Invalid or expired token"));
     }
 };
