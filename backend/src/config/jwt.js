@@ -4,9 +4,9 @@ const JWT_ISSUER = "pulseworks-api";
 const JWT_AUDIENCE = "pulseworks-client";
 
 export const validateJwtSecret = () => {
-    const secret = process.env.JWT_SECRET;
+    const secret = process.env.JWT_SECRET?.trim();
     if (!secret || Buffer.byteLength(secret) < 32) {
-        throw new Error("JWT_SECRET must be configured with at least 32 bytes.");
+        throw new Error("Set JWT_SECRET in the Render Environment settings to a random value of at least 32 bytes.");
     }
     return secret;
 };
